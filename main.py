@@ -6,22 +6,17 @@ app = FastAPI()
 
 # In-memory database
 tasks = [
-    {"id": 1, "title": "Learn AI concept", "done": True},
-    {"id": 2, "title": "Build project", "done": True},
-    {"id": 3, "title": "Push project to GitHub", "done": False},
-    {"id": 4, "title": "Update Linkedin", "done": False}
-
 ]
 
 
 # GET - Read all tasks
-@app.get("/tasks")
+@app.get("/tasks", description="Get all tasks")
 def get_tasks():
     return tasks
 
 # GET - Read one task
-@app.get("/tasks/{task_id}")
-def get_task(task_id: int):
+@app.get("/tasks/{task_id}", description="Get a single task by ID")
+def get_task_using_id(task_id: int):
     for task in tasks:
         if task["id"] == task_id:
             return task
@@ -32,7 +27,7 @@ def get_task(task_id: int):
     )
 
 # POST - Create a task
-@app.post("/tasks", status_code=201)
+@app.post("/tasks", status_code=201, description="Create a new task")
 def create_task(data: dict):
     title = data.get("title")
 
@@ -55,7 +50,7 @@ def create_task(data: dict):
     return new_task
 
 # PUT - Update a task
-@app.put("/tasks/{task_id}")
+@app.put("/tasks/{task_id}", description="Update a task by ID")
 def update_task(task_id: int, data: dict):
 
     # Find the task
@@ -106,7 +101,7 @@ def update_task(task_id: int, data: dict):
 
 
 # DELETE - Delete a task
-@app.delete("/tasks/{task_id}", status_code=204)
+@app.delete("/tasks/{task_id}", status_code=204, description="Delete a task by ID")
 def delete_task(task_id: int):
 
     for task in tasks:
